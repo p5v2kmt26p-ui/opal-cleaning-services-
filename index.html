@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opal Shine — Professional Cleaning Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { 950: '#060f1e', 900: '#0B1D3A', 800: '#112648', 700: '#1a3560' },
+            royal: { 700: '#133d6e', 600: '#1A4F8A', 500: '#2260A8' },
+            sky:   { 400: '#3B82C4', 300: '#5A9BD4', 200: '#A8CCEA' },
+            ice:   { 100: '#E8F1FB', 50: '#F4F8FD' }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body:    ['"DM Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #060f1e;
+      color: #f0f4fa;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(6, 15, 30, 0.92);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 rgba(58, 130, 196, 0.15), 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    /* ── HERO ── */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 30%, rgba(26, 79, 138, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 5% 90%, rgba(11, 29, 58, 0.8) 0%, transparent 60%),
+        linear-gradient(175deg, rgba(6,15,30,0.85) 0%, rgba(17,38,72,0.6) 50%, rgba(6,15,30,0.9) 100%);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      z-index: -1;
+    }
+    .hero-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6,15,30,0.7) 0%, rgba(11,29,58,0.5) 40%, rgba(6,15,30,0.92) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    /* ── DIAMOND ACCENT ── */
+    .diamond {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #3B82C4;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── CARDS ── */
+    .service-card {
+      background: linear-gradient(145deg, rgba(17,38,72,0.9), rgba(11,29,58,0.7));
+      border: 1px solid rgba(58, 130, 196, 0.18);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 64px rgba(11,29,58,0.6), 0 0 0 1px rgba(58,130,196,0.35), 0 0 40px rgba(59,130,196,0.08);
+      border-color: rgba(58, 130, 196, 0.45);
+    }
+
+    .pricing-card {
+      background: linear-gradient(155deg, rgba(17,38,72,0.85), rgba(11,29,58,0.65));
+      border: 1px solid rgba(58, 130, 196, 0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.32s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 72px rgba(11,29,58,0.7), 0 0 0 1px rgba(58,130,196,0.3);
+    }
+    .pricing-card.featured {
+      background: linear-gradient(155deg, rgba(26,79,138,0.95), rgba(17,38,72,0.9));
+      border-color: rgba(58, 130, 196, 0.5);
+      box-shadow: 0 20px 60px rgba(11,29,58,0.5), 0 0 0 1px rgba(58,130,196,0.3), 0 0 60px rgba(59,130,196,0.08);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #1A4F8A 0%, #3B82C4 100%);
+      border: 1px solid rgba(58,130,196,0.4);
+      box-shadow: 0 4px 20px rgba(26,79,138,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(26,79,138,0.7), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .btn-primary:active { transform: translateY(0) scale(0.99); }
+
+    .btn-ghost {
+      border: 1px solid rgba(58,130,196,0.4);
+      background: rgba(58,130,196,0.06);
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-ghost:hover {
+      background: rgba(58,130,196,0.15);
+      border-color: rgba(58,130,196,0.6);
+      transform: translateY(-2px);
+    }
+    .btn-ghost:active { transform: translateY(0); }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+    }
+    .btn-wa:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 36px rgba(37,211,102,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-wa:active { transform: translateY(0) scale(0.99); }
+
+    /* ── NAV LINKS ── */
+    .nav-link {
+      position: relative;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(240,244,250,0.75);
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 1px;
+      background: #3B82C4;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #3B82C4;
+    }
+
+    /* ── DIVIDER LINE ── */
+    .h-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(58,130,196,0.35), transparent);
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: linear-gradient(to right, rgba(17,38,72,0.7), rgba(26,79,138,0.4), rgba(17,38,72,0.7));
+      border-top: 1px solid rgba(58,130,196,0.15);
+      border-bottom: 1px solid rgba(58,130,196,0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    /* ── ICON CIRCLE ── */
+    .icon-ring {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(58,130,196,0.1);
+      border: 1px solid rgba(58,130,196,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .service-card:hover .icon-ring {
+      background: rgba(58,130,196,0.2);
+      border-color: rgba(58,130,196,0.45);
+    }
+
+    /* ── WHY SECTION IMAGE ── */
+    .why-img {
+      background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,79,138,0.35) 0%, rgba(6,15,30,0.2) 100%);
+      border-radius: 20px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .anim-fade-up { animation: fadeUp 0.75s cubic-bezier(0.22,1,0.36,1) both; }
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.24s; }
+    .delay-3 { animation-delay: 0.36s; }
+    .delay-4 { animation-delay: 0.48s; }
+    .delay-5 { animation-delay: 0.60s; }
+
+    /* ── STAR SHIMMER ── */
+    .stars-shimmer {
+      background: linear-gradient(90deg, #f0c040, #fde68a, #f0c040);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 2.5s linear infinite;
+    }
+
+    /* ── SECTION BG ── */
+    .section-navy {
+      background: #060f1e;
+      position: relative;
+    }
+    .section-mid {
+      background: linear-gradient(180deg, #060f1e 0%, #0e2040 50%, #060f1e 100%);
+      position: relative;
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50%       { transform: translateY(8px); opacity: 1; }
+    }
+    .scroll-bounce { animation: bounce 2s ease-in-out infinite; }
+
+    /* ── FOCUS VISIBLE ── */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #3B82C4;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ── MOBILE NAV ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════ -->
+<nav id="navbar" class="px-6 py-4">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1A4F8A,#3B82C4);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(59,130,196,0.4);transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1);" class="group-hover:scale-110">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;color:#fff;line-height:1.1;">Opal Shine</div>
+        <div style="font-size:0.62rem;letter-spacing:0.12em;color:rgba(58,130,196,0.85);text-transform:uppercase;font-weight:500;">Cleaning Services</div>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#why" class="nav-link">Why Us</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+       class="hidden md:flex btn-wa items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book on WhatsApp
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-white" aria-label="Open menu"
+            style="background:rgba(58,130,196,0.1);border:1px solid rgba(58,130,196,0.2);">
+      <svg id="icon-open"  width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col gap-1 pt-3 pb-4 px-4 md:hidden"
+       style="border-top:1px solid rgba(58,130,196,0.12);margin-top:12px;">
+    <a href="#services" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors">Services</a>
+    <a href="#pricing"  class="block py-2.5 px-3 rounded-lg text-sm font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors">Pricing</a>
+    <a href="#why"      class="block py-2.5 px-3 rounded-lg text-sm font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors">Why Us</a>
+    <a href="#contact"  class="block py-2.5 px-3 rounded-lg text-sm font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors">Contact</a>
+    <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+       class="btn-wa flex items-center justify-center gap-2 mt-3 py-3 rounded-xl text-sm font-semibold text-white">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book on WhatsApp
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<section class="noise relative min-h-screen flex flex-col justify-center pt-24 pb-16 px-6 overflow-hidden">
+  <div class="hero-img"></div>
+  <div class="hero-bg absolute inset-0"></div>
+
+  <!-- Decorative glow -->
+  <div style="position:absolute;top:20%;right:10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle, rgba(26,79,138,0.18) 0%, transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:15%;left:5%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, rgba(58,130,196,0.1) 0%, transparent 70%);pointer-events:none;"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <!-- Label -->
+    <div class="section-label anim-fade-up justify-center mb-6">
+      <span class="diamond"></span>
+      Dubai · UAE
+      <span class="diamond"></span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="anim-fade-up delay-1"
+        style="font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5.2rem);font-weight:700;line-height:1.08;letter-spacing:-0.03em;color:#fff;margin-bottom:1.5rem;">
+      A Spotless Home<br/>
+      <em style="font-style:italic;color:#5A9BD4;">Deserves Expert Hands</em>
+    </h1>
+
+    <!-- Sub -->
+    <p class="anim-fade-up delay-2 mx-auto"
+       style="max-width:560px;font-size:1.1rem;line-height:1.75;color:rgba(240,244,250,0.72);margin-bottom:2.5rem;">
+      Professional residential cleaning services tailored to your schedule — reliable, thorough, and affordable. Starting from just <strong style="color:#fff;">25 AED/hr</strong>.
+    </p>
+
+    <!-- CTAs -->
+    <div class="anim-fade-up delay-3 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+         class="btn-wa flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-white font-semibold text-base">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book Now — WhatsApp
+      </a>
+      <a href="#pricing" class="btn-ghost flex items-center justify-center gap-2 px-8 py-4 rounded-full text-white font-semibold text-base">
+        View Pricing
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Stars -->
+    <div class="anim-fade-up delay-4 flex items-center justify-center gap-2 mt-8">
+      <span class="stars-shimmer text-xl" aria-label="5 stars">★★★★★</span>
+      <span style="font-size:0.85rem;color:rgba(240,244,250,0.55);font-weight:500;">Trusted by 200+ happy clients</span>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="anim-fade-up delay-5 absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 scroll-bounce"
+       style="color:rgba(240,244,250,0.3);">
+    <span style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;">Scroll</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TRUST BAR
+════════════════════════════════════════════════════ -->
+<div class="trust-bar py-5 px-6">
+  <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
+    <div class="flex items-center gap-3">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🛡️</div>
+      <div>
+        <div style="font-size:0.78rem;font-weight:600;color:#fff;line-height:1.2;">Fully Insured</div>
+        <div style="font-size:0.68rem;color:rgba(240,244,250,0.5);">Licensed & covered</div>
+      </div>
+    </div>
+    <div style="width:1px;height:32px;background:rgba(58,130,196,0.2);" class="hidden sm:block"></div>
+    <div class="flex items-center gap-3">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">⭐</div>
+      <div>
+        <div style="font-size:0.78rem;font-weight:600;color:#fff;line-height:1.2;">5-Star Rated</div>
+        <div style="font-size:0.68rem;color:rgba(240,244,250,0.5);">200+ five-star reviews</div>
+      </div>
+    </div>
+    <div style="width:1px;height:32px;background:rgba(58,130,196,0.2);" class="hidden sm:block"></div>
+    <div class="flex items-center gap-3">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">⚡</div>
+      <div>
+        <div style="font-size:0.78rem;font-weight:600;color:#fff;line-height:1.2;">Same-Day Booking</div>
+        <div style="font-size:0.68rem;color:rgba(240,244,250,0.5);">Fast response on WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════════ -->
+<section id="services" class="section-mid noise py-20 px-6">
+  <!-- Background orb -->
+  <div style="position:absolute;top:10%;left:50%;transform:translateX(-50%);width:700px;height:400px;border-radius:50%;background:radial-gradient(ellipse, rgba(26,79,138,0.12) 0%, transparent 70%);pointer-events:none;"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="section-label justify-center mb-4"><span class="diamond"></span>What We Do</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;margin-bottom:1rem;">
+        Cleaning Done <em style="font-style:italic;color:#5A9BD4;">Right</em>
+      </h2>
+      <p style="max-width:480px;margin:0 auto;color:rgba(240,244,250,0.6);font-size:1rem;line-height:1.7;">
+        Whether it's your everyday clean or a full deep scrub, our trained team delivers flawless results every time.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <div class="service-card p-7">
+        <div class="icon-ring mb-5">🏠</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:#fff;margin-bottom:0.6rem;">Home Cleaning</h3>
+        <p style="font-size:0.88rem;color:rgba(240,244,250,0.58);line-height:1.7;margin-bottom:1.2rem;">Regular maintenance cleaning for apartments and villas. Dusting, mopping, vacuuming, kitchen, and bathroom done to perfection.</p>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:#3B82C4;font-weight:500;">
+          <span class="diamond" style="width:5px;height:5px;"></span> From 25 AED/hr
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card p-7">
+        <div class="icon-ring mb-5">🧹</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:#fff;margin-bottom:0.6rem;">Deep Cleaning</h3>
+        <p style="font-size:0.88rem;color:rgba(240,244,250,0.58);line-height:1.7;margin-bottom:1.2rem;">Intensive top-to-bottom cleaning including inside cabinets, appliances, grout lines, and hard-to-reach areas. Perfect for seasonal resets.</p>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:#3B82C4;font-weight:500;">
+          <span class="diamond" style="width:5px;height:5px;"></span> Custom quote available
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card p-7">
+        <div class="icon-ring mb-5">📦</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:#fff;margin-bottom:0.6rem;">Move-In / Move-Out</h3>
+        <p style="font-size:0.88rem;color:rgba(240,244,250,0.58);line-height:1.7;margin-bottom:1.2rem;">Comprehensive end-of-tenancy or move-in cleans to ensure your new or old space is spotless for landlord inspections or a fresh start.</p>
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:#3B82C4;font-weight:500;">
+          <span class="diamond" style="width:5px;height:5px;"></span> Book via WhatsApp
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     PRICING
+════════════════════════════════════════════════════ -->
+<section id="pricing" class="section-navy noise py-20 px-6">
+  <div class="relative z-10 max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="section-label justify-center mb-4"><span class="diamond"></span>Simple Pricing</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;margin-bottom:1rem;">
+        Fair Rates, <em style="font-style:italic;color:#5A9BD4;">No Surprises</em>
+      </h2>
+      <p style="max-width:440px;margin:0 auto;color:rgba(240,244,250,0.6);font-size:1rem;line-height:1.7;">
+        Choose the plan that fits your needs. All prices in UAE Dirhams.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+
+      <!-- Standard -->
+      <div class="pricing-card p-8">
+        <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(240,244,250,0.45);margin-bottom:1rem;">Standard</div>
+        <div style="display:flex;align-items:flex-end;gap:4px;margin-bottom:0.3rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:#fff;line-height:1;">25</span>
+          <div style="padding-bottom:0.55rem;">
+            <div style="font-size:1rem;color:rgba(240,244,250,0.6);font-weight:500;">AED</div>
+            <div style="font-size:0.72rem;color:rgba(240,244,250,0.4);letter-spacing:0.04em;">/ hour</div>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:rgba(240,244,250,0.55);line-height:1.6;margin-bottom:1.6rem;">
+          Pay as you go — great for regular top-ups or quick sessions.
+        </p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem;">
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.65);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Flexible scheduling
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.65);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            No minimum hours
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.65);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Trained cleaners
+          </li>
+        </ul>
+        <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+           class="btn-ghost block text-center py-3 rounded-xl text-sm font-semibold text-white">
+          Book Now
+        </a>
+      </div>
+
+      <!-- Value Package (featured / middle) -->
+      <div class="pricing-card featured p-8 relative" style="transform:scale(1.04);">
+        <!-- Badge -->
+        <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1A4F8A,#3B82C4);padding:4px 18px;border-radius:50px;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#fff;white-space:nowrap;box-shadow:0 4px 14px rgba(26,79,138,0.5);">
+          Best Value
+        </div>
+        <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5A9BD4;margin-bottom:1rem;">Value Package</div>
+        <div style="display:flex;align-items:flex-end;gap:4px;margin-bottom:0.3rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:#fff;line-height:1;">100</span>
+          <div style="padding-bottom:0.55rem;">
+            <div style="font-size:1rem;color:rgba(240,244,250,0.7);font-weight:500;">AED</div>
+            <div style="font-size:0.72rem;color:rgba(240,244,250,0.45);letter-spacing:0.04em;">/ 4.5 hours</div>
+          </div>
+        </div>
+        <div style="display:inline-block;background:rgba(58,130,196,0.15);border:1px solid rgba(58,130,196,0.3);border-radius:6px;padding:2px 10px;font-size:0.72rem;color:#5A9BD4;font-weight:600;margin-bottom:0.9rem;">
+          ≈ 22.2 AED/hr — Save 11%
+        </div>
+        <p style="font-size:0.85rem;color:rgba(240,244,250,0.6);line-height:1.6;margin-bottom:1.6rem;">
+          Our most popular choice for a thorough weekly or fortnightly clean.
+        </p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem;">
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.75);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A9BD4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            4.5 hrs dedicated cleaning
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.75);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A9BD4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Priority scheduling
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.75);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A9BD4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Fully equipped team
+          </li>
+        </ul>
+        <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+           class="btn-primary block text-center py-3 rounded-xl text-sm font-semibold text-white">
+          Book This Package
+        </a>
+      </div>
+
+      <!-- First-Time Offer -->
+      <div class="pricing-card p-8 relative">
+        <!-- Badge -->
+        <div style="position:absolute;top:-14px;right:20px;background:linear-gradient(135deg,#c6421a,#e86b2e);padding:4px 14px;border-radius:50px;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fff;box-shadow:0 4px 14px rgba(198,66,26,0.4);">
+          🎉 New Client
+        </div>
+        <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(240,244,250,0.45);margin-bottom:1rem;">First-Time Offer</div>
+        <div style="display:flex;align-items:flex-end;gap:4px;margin-bottom:0.3rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:#fff;line-height:1;">100</span>
+          <div style="padding-bottom:0.55rem;">
+            <div style="font-size:1rem;color:rgba(240,244,250,0.6);font-weight:500;">AED</div>
+            <div style="font-size:0.72rem;color:rgba(240,244,250,0.4);letter-spacing:0.04em;">/ 5 hours</div>
+          </div>
+        </div>
+        <div style="display:inline-block;background:rgba(232,107,46,0.15);border:1px solid rgba(232,107,46,0.3);border-radius:6px;padding:2px 10px;font-size:0.72rem;color:#e8825a;font-weight:600;margin-bottom:0.9rem;">
+          ≈ 20 AED/hr — Best Rate
+        </div>
+        <p style="font-size:0.85rem;color:rgba(240,244,250,0.55);line-height:1.6;margin-bottom:1.6rem;">
+          One-time welcome offer for new clients. Experience the Opal Shine difference.
+        </p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem;">
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.65);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            5 hrs introductory clean
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.65);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            First-time clients only
+          </li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:rgba(240,244,250,0.65);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            No commitment required
+          </li>
+        </ul>
+        <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+           class="btn-ghost block text-center py-3 rounded-xl text-sm font-semibold text-white">
+          Claim Offer
+        </a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:2.5rem;font-size:0.8rem;color:rgba(240,244,250,0.35);">
+      All prices in AED. Contact us on WhatsApp for custom quotes on larger homes or commercial spaces.
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════════════════════ -->
+<section id="why" class="section-mid noise py-20 px-6">
+  <div style="position:absolute;bottom:0;right:0;width:500px;height:500px;border-radius:50%;background:radial-gradient(ellipse, rgba(26,79,138,0.1) 0%, transparent 70%);pointer-events:none;"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: features -->
+      <div>
+        <div class="section-label mb-4"><span class="diamond"></span>Why Opal Shine</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;margin-bottom:1.2rem;">
+          We Take Pride In <em style="font-style:italic;color:#5A9BD4;">Every Corner</em>
+        </h2>
+        <p style="color:rgba(240,244,250,0.6);font-size:0.95rem;line-height:1.75;margin-bottom:2.2rem;">
+          From the moment we arrive to the final wipe-down, we treat your space with the same care as our own home.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">✅</div>
+            <div>
+              <div style="font-weight:600;color:#fff;font-size:0.9rem;margin-bottom:3px;">Eco-Friendly Products</div>
+              <div style="font-size:0.83rem;color:rgba(240,244,250,0.5);line-height:1.6;">Safe for children, pets, and the environment — no harsh chemicals.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🕐</div>
+            <div>
+              <div style="font-weight:600;color:#fff;font-size:0.9rem;margin-bottom:3px;">Punctual & Reliable</div>
+              <div style="font-size:0.83rem;color:rgba(240,244,250,0.5);line-height:1.6;">We respect your time — our team arrives on schedule, every time.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">💎</div>
+            <div>
+              <div style="font-weight:600;color:#fff;font-size:0.9rem;margin-bottom:3px;">Premium Attention to Detail</div>
+              <div style="font-size:0.83rem;color:rgba(240,244,250,0.5);line-height:1.6;">We don't cut corners — baseboards, vents, and behind appliances included.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:rgba(58,130,196,0.12);border:1px solid rgba(58,130,196,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">📱</div>
+            <div>
+              <div style="font-weight:600;color:#fff;font-size:0.9rem;margin-bottom:3px;">Easy WhatsApp Booking</div>
+              <div style="font-size:0.83rem;color:rgba(240,244,250,0.5);line-height:1.6;">Book in 60 seconds — just message us your date and we'll handle the rest.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: image -->
+      <div class="why-img hidden lg:block" style="height:500px;"></div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════════ -->
+<section id="contact" class="noise py-20 px-6 relative overflow-hidden">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0B1D3A 0%,#1A4F8A 50%,#0B1D3A 100%);"></div>
+  <div style="position:absolute;top:-80px;left:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(58,130,196,0.15) 0%,transparent 70%);"></div>
+  <div style="position:absolute;bottom:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(58,130,196,0.12) 0%,transparent 70%);"></div>
+
+  <!-- Subtle grid pattern -->
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(58,130,196,0.04) 1px, transparent 1px),linear-gradient(90deg,rgba(58,130,196,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto text-center">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:6px 18px;font-size:0.75rem;letter-spacing:0.1em;color:rgba(255,255,255,0.7);text-transform:uppercase;font-weight:600;margin-bottom:1.5rem;">
+      Ready to book?
+    </div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;margin-bottom:1rem;">
+      Let's Get Your Home<br/><em style="font-style:italic;">Sparkling Clean Today</em>
+    </h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.7;margin-bottom:2.5rem;max-width:420px;margin-left:auto;margin-right:auto;">
+      Message us on WhatsApp for a same-day quote. Fast response, no obligation.
+    </p>
+
+    <a href="https://wa.me/971563034870" target="_blank" rel="noopener"
+       class="btn-wa inline-flex items-center gap-3 px-10 py-4 rounded-full text-white font-semibold text-base">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat with Us — 056 303 487
+    </a>
+
+    <p style="margin-top:1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.35);">
+      Available 7 days a week · Quick reply guaranteed
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="py-10 px-6" style="background:#060f1e;border-top:1px solid rgba(58,130,196,0.1);">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#1A4F8A,#3B82C4);display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:#fff;">Opal Shine Cleaning Services</div>
+          <div style="font-size:0.65rem;letter-spacing:0.1em;color:rgba(58,130,196,0.7);text-transform:uppercase;">Dubai · UAE</div>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="flex items-center gap-6">
+        <a href="#services" style="font-size:0.82rem;color:rgba(240,244,250,0.45);transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(240,244,250,0.45)'">Services</a>
+        <a href="#pricing"  style="font-size:0.82rem;color:rgba(240,244,250,0.45);transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(240,244,250,0.45)'">Pricing</a>
+        <a href="https://wa.me/971563034870" target="_blank" rel="noopener" style="font-size:0.82rem;color:rgba(58,130,196,0.8);transition:color 0.2s;" onmouseover="this.style.color='#3B82C4'" onmouseout="this.style.color='rgba(58,130,196,0.8)'">WhatsApp</a>
+      </div>
+
+      <!-- Copy -->
+      <p style="font-size:0.75rem;color:rgba(240,244,250,0.25);">
+        © 2024 Opal Shine. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════
+     JS
+════════════════════════════════════════════════════ -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  const iconO  = document.getElementById('icon-open');
+  const iconC  = document.getElementById('icon-close');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    iconO.style.display = isOpen ? 'none'  : 'block';
+    iconC.style.display = isOpen ? 'block' : 'none';
+  });
+
+  // Close mobile menu on link click
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      iconO.style.display = 'block';
+      iconC.style.display = 'none';
+    });
+  });
+
+  // Intersection observer for scroll-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .pricing-card, .why-img').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1)';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
